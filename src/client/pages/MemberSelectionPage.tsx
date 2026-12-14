@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Check, Coins, RotateCcw } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 import { getMemberPortrait } from "../assets/registry";
+import { ClayTiltCard } from "../components/motion";
 import { Badge, Button, Dialog, LoadingState, Monogram } from "../components/ui";
 import { useMember } from "../hooks/useMember";
 import { useToast } from "../hooks/useToast";
@@ -88,18 +89,21 @@ export function MemberSelectionPage() {
               {members.map((member) => {
                 const isActive = activeMember?.id === member.id;
                 return (
-                  <article
+                  <ClayTiltCard
                     key={member.id}
+                    cursorMode="character"
                     className={`ss-member-card ${isActive ? "ss-member-card--active" : ""}`.trim()}
                   >
                     <div className="ss-member-card__body">
                       <div className="ss-member-card__top">
-                        <Monogram
-                          code={member.avatarCode}
-                          accentColor={member.accentColor}
-                          imageSrc={getMemberPortrait(member.id)}
-                          size="lg"
-                        />
+                        <span data-clay-depth>
+                          <Monogram
+                            code={member.avatarCode}
+                            accentColor={member.accentColor}
+                            imageSrc={getMemberPortrait(member.id)}
+                            size="lg"
+                          />
+                        </span>
                         <Badge tone={isActive ? "burgundy" : "forest"}>
                           <Coins size={12} aria-hidden="true" />
                           <span className="tabular-nums">{member.creditBalance} CR</span>
@@ -140,7 +144,7 @@ export function MemberSelectionPage() {
                         )}
                       </Button>
                     </div>
-                  </article>
+                  </ClayTiltCard>
                 );
               })}
             </div>

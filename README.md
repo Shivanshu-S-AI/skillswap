@@ -1,6 +1,10 @@
 # SkillSwap — Campus Peer-to-Peer Time Exchange Platform
 
-**Live Deployment:** [https://skillswap.alphatrendz99.workers.dev](https://skillswap.alphatrendz99.workers.dev)
+**Live Deployment:** [https://skillswap.alphatrendz99.workers.dev](https://skillswap.alphatrendz99.workers.dev)  
+**Repository:** [https://github.com/Shivanshu-S-AI/skillswap](https://github.com/Shivanshu-S-AI/skillswap)  
+**Design & Architecture Audit:** [`SKILLSWAP_DESIGN_TRANSFORMATION_REPORT.md`](./SKILLSWAP_DESIGN_TRANSFORMATION_REPORT.md)
+
+> Peer-to-peer campus skill exchange backed by integer time credits, atomic Cloudflare D1 slot reservations, isolated per-visitor demo sandboxes, and a **Sculpted Campus Studio Claymorphism** UI powered by GSAP 3.
 
 ---
 
@@ -28,20 +32,20 @@ Campus students possess complementary technical, creative, language, and craft s
    - Layout-independent `OfferCard` supporting asymmetric editorial grid and compact ticket ledger views.
    - Explicit `Fully Booked` and `Your Offer` indicators backed by server-enforced booking guards.
 2. **Credit Wallet & Ledger (`/app/wallet`)**
-   - Ledger-derived credit balance (`SUM(amount_credits)`) with granted, earned, and spent summaries.
+   - Ledger-derived credit balance (`SUM(amount_credits)`) inside a 4-counter Credit Vault displaying **Granted**, **Earned**, **Refunded**, and **Spent** totals (`Granted + Earned + Refunded - Spent === Balance`).
    - Filterable transaction history (`Initial Grant`, `Booking Debit`, `Booking Refund`, `Teaching Credit`) where booking-related entries link directly to their booking code and offer.
    - Append-only ledger integrity backed by partial unique indexes preventing duplicate grants, debits, refunds, or earnings.
 3. **Session Booking Engine (`/app/offers/:offerId`)**
-   - Full skill, mentor, rating, and peer review view with an interactive future-slot picker.
+   - Full skill, mentor, rating, and peer review view with a category studio miniature header and an interactive future-slot picker (ordered above reviews on mobile viewports).
    - Atomic Cloudflare D1 `DB.batch(...)` booking enforcing all six booking restrictions server-side.
    - Stamped booking confirmation ticket showing unique `BK-XXXXXX` code, deducted cost, updated balance, and link to My Sessions.
 4. **My Sessions (`/app/sessions`)**
-   - Dedicated `Booked`, `Completed`, and `Cancelled` status tabs with real database counts.
+   - Dedicated `Booked`, `Completed`, and `Cancelled` status tabs with real database counts and clay empty-studio artwork.
    - Learner cancellation dialog previewing the exact server refund policy (`100%` vs `50%` rounded down) before confirming.
-   - Inline 1–5 star rating submission for completed sessions, locking after a single submission.
-5. **Mentor Desk (`/app/mentor`)**
+   - Inline 1–5 star quick-rating bar directly on completed session cards, locking after a single submission.
+5. **Teaching Studio / Mentor Desk (`/app/mentor`)**
    - Overview metrics (active offers, open slots, incoming bookings, weighted average rating).
-   - **My Offers** cards, **Incoming Bookings** sorted chronologically by session start time with mentor **Mark Completed** controls, **Offer Management** slot ledger, and a validated **Create Offer** form with a multi-slot future date/time builder.
+   - Consolidated into three actionable tabs: **My Offers** (with inline clay `OPEN SLOTS` utilization meters), **Incoming Bookings** (sorted chronologically by session start time with mentor **Mark Completed** controls), and **Publish Offer** (a validated form with a multi-slot future date/time builder).
 6. **Demo Workspace & Member Management (`/select-member` + Header Drawer)**
    - Publicly accessible without sign-in.
    - Server-managed `HttpOnly` cookie (`skillswap_ws`) provisions an isolated demo workspace per browser visitor so one visitor cannot mutate another visitor's data.
@@ -215,7 +219,9 @@ SkillSwap/
 ├── README.md                         # Developer technical documentation
 ├── SKILLSWAP_DESIGN_TRANSFORMATION_REPORT.md # Complete 24-section Claymorphism architecture & audit report
 ├── run.command                       # One-click macOS local launcher (migrate, seed, start server, open browser)
-├── public/assets/clay/               # 15 pre-rendered matte polymer clay isometric WebP miniatures (118 KB total)
+├── public/
+│   ├── favicon.svg                   # Sculpted terracotta clay vector favicon + PNG / Apple Touch variants
+│   └── assets/clay/                  # 15 pre-rendered matte polymer clay isometric WebP miniatures (118 KB total)
 ├── wrangler.jsonc                    # Cloudflare Workers, Static Assets, Observability, D1 config
 ├── worker-configuration.d.ts         # Auto-generated Cloudflare Env types (`wrangler types`)
 ├── vite.config.ts                    # Vite + React + @cloudflare/vite-plugin config
@@ -268,10 +274,10 @@ SkillSwap/
         ├── assets/registry.ts        # Typed mapping for clay hero, steps, categories & member portraits
         ├── api/client.ts             # Typed fetch client (`credentials: "same-origin"`)
         ├── context/                  # MemberContext & ToastContext providers
-        ├── hooks/                    # useMember, useToast, useFocusTrap
+        ├── hooks/                    # useMember, useToast, useFocusTrap, useMagneticClay
         ├── lib/                      # Roll number config & date/label formatters
-        ├── motion/gsap.ts            # Scoped GSAP timelines, ScrollTrigger, count-up, stamps
-        ├── components/               # ui/, navigation/, marketplace/, offer-detail/, wallet/, sessions/, mentor/
+        ├── motion/gsap.ts            # Scoped GSAP timelines, ScrollTrigger, count-up, stamps, fine-pointer guards
+        ├── components/               # ui/, motion/ (ClayStage3D, ClayTiltCard, MagneticLink, StudioClayCursor), navigation/, marketplace/, offer-detail/, wallet/, sessions/, mentor/
         └── pages/                    # LandingPage, MemberSelectionPage, MarketplacePage, OfferDetailPage, WalletPage, SessionsPage, MentorDeskPage
 ```
 
@@ -346,7 +352,13 @@ SkillSwap uses the **Sculpted Campus Studio Claymorphism** visual language — c
 - **Typography:** `Bricolage Grotesque` for expressive display headings, `Plus Jakarta Sans` for UI copy, and `IBM Plex Mono` (`tabular-nums`) for serial numbers, slot times, and credit amounts.
 - **Miniature Clay Assets (`public/assets/clay/`):** 15 cohesive pre-rendered WebP assets (118 KB total) covering the isometric Campus Island hero diorama, Discover/Exchange/Earn step vignettes, all 6 Category Studio tiles (`Systems`, `Design`, `Data`, `Languages`, `Music`, `Craft`), member portraits, and the calm empty-studio study table.
 - **Website copy:** Written in **ASD-STE100 Technical Simplified English** (minimal words, titles over paragraphs, graphical indicators).
-- **Motion (`src/client/motion/gsap.ts`):** Scoped GSAP timelines (`gsap.context()` with automatic unmount cleanup) for hero reveals, diorama settlement, confirmation stamps, restrained numeric balance transitions, and card staggers — fully disabled when `prefers-reduced-motion: reduce` is active.
+- **Motion & Tactile Pointer Physics (`src/client/motion/gsap.ts` & `src/client/components/motion/`):**
+  - Scoped GSAP timelines (`gsap.context()` with automatic unmount cleanup) for hero reveals, diorama settlement, confirmation stamps, restrained numeric balance transitions, and card staggers.
+  - **`ClayStage3D`:** Multi-plane `preserve-3d` pointer tilt (`gsap.quickTo()`) on the Landing hero island diorama with elevated `translateZ(26px)` floating plaques and warm matte studio light tracking.
+  - **`ClayTiltCard`:** Subtle `±3.5°` 3D tilt, counter-shifted miniature depth (`[data-clay-depth]`), warm surface sheen, and elastic squash-press feedback across `OfferCard`, character cards, and How-It-Works step cards.
+  - **`useMagneticClay` / `MagneticLink`:** Soft clay magnetic pull (`6px` outer / `3px` inner depth) and thumb-press rebound on primary CTAs.
+  - **`StudioClayCursor`:** Desktop fine-pointer-only warm clay light-ring follower preserving the native OS cursor while morphing into compact `Inspect ↗` / `Select` pills and magnetic halos.
+  - All motion automatically disables on touch devices (`pointer: coarse`) and when `prefers-reduced-motion: reduce` is active.
 
 ---
 

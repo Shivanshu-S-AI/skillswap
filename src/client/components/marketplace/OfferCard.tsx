@@ -2,6 +2,7 @@ import { ArrowUpRight, Clock, Star } from "lucide-react";
 import { Link } from "react-router";
 import type { OfferSummary } from "../../../shared/types";
 import { getCategoryAsset, getMemberPortrait } from "../../assets/registry";
+import { ClayTiltCard } from "../motion";
 import { Badge, Monogram } from "../ui";
 import { OfferAvailability } from "./OfferAvailability";
 
@@ -34,9 +35,11 @@ export function OfferCard({
 
   if (variant === "ticket") {
     return (
-      <article
+      <ClayTiltCard
         className={`ss-offer-card ss-offer-card--ticket ${bookedClass}`.trim()}
-        data-stagger-item
+        cursorMode="inspect"
+        maxTilt={2}
+        staggerItem
       >
         <div className="ss-offer-card__ticket-lead">
           <img
@@ -46,6 +49,7 @@ export function OfferCard({
             width={44}
             height={44}
             loading="lazy"
+            data-clay-depth
             className="ss-offer-card__emblem"
           />
           <div>
@@ -87,14 +91,15 @@ export function OfferCard({
             <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </div>
-      </article>
+      </ClayTiltCard>
     );
   }
 
   return (
-    <article
+    <ClayTiltCard
       className={`ss-offer-card ss-offer-card--${variant} ${bookedClass}`.trim()}
-      data-stagger-item
+      cursorMode="inspect"
+      staggerItem
     >
       <div className="ss-offer-card__main">
         <div className="ss-offer-card__top">
@@ -106,6 +111,7 @@ export function OfferCard({
               width={36}
               height={36}
               loading="lazy"
+              data-clay-depth
               className="ss-offer-card__emblem"
             />
             <span className="ss-offer-card__serial">{offer.serialCode}</span>
@@ -181,6 +187,6 @@ export function OfferCard({
           </Link>
         </div>
       )}
-    </article>
+    </ClayTiltCard>
   );
 }

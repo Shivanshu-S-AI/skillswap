@@ -1,6 +1,7 @@
 import { Suspense, lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { AppShell } from "./components/navigation/AppShell";
+import { StudioClayCursor } from "./components/motion";
 import { LoadingState } from "./components/ui";
 import { MemberProvider } from "./context/MemberContext";
 import { ToastProvider } from "./context/ToastContext";
@@ -33,7 +34,7 @@ const MentorDeskPage = lazy(() =>
 
 function RouteFallback() {
   return (
-    <div className="ss-container" style={{ paddingBlock: "var(--space-10)" }}>
+    <div className="ss-container ss-route-fallback">
       <LoadingState rows={5} label="Loading view" />
     </div>
   );
@@ -44,6 +45,7 @@ export function App() {
     <ToastProvider>
       <MemberProvider>
         <BrowserRouter>
+          <StudioClayCursor />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               <Route path="/" element={<LandingPage />} />

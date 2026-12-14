@@ -67,3 +67,199 @@
       inset 1.5px 2px 4px rgba(255, 255, 255, 0.85);
   }
 }
+
+/* ==========================================================================
+   Section A: Pointer-Driven Polymer Clay Motion System
+   ========================================================================== */
+
+.ss-route-fallback {
+  padding-block: var(--space-10);
+}
+
+/* 1. ClayStage3D — Hero Isometric Diorama Multi-Plane Tilt & Warm Studio Light */
+.ss-clay-stage-3d {
+  perspective: 1100px;
+}
+
+.ss-clay-stage-3d__card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  --clay-mx: 30%;
+  --clay-my: 24%;
+}
+
+.ss-clay-stage-3d__card [data-clay-float] {
+  transform: translateZ(26px);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ss-clay-stage-3d__light {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--clay-mx) var(--clay-my),
+    rgba(255, 250, 240, 0.34) 0%,
+    rgba(255, 246, 232, 0.1) 42%,
+    transparent 74%
+  );
+  transition: opacity var(--dur-base) var(--ease-out);
+  z-index: 3;
+}
+
+.ss-clay-stage-3d__card[data-clay-lit="true"] .ss-clay-stage-3d__light {
+  opacity: 1;
+}
+
+/* 2. ClayTiltCard — Restrained 3D Tilt, Shadowbox Miniature Depth & Clay Press */
+.ss-clay-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  --clay-mx: 28%;
+  --clay-my: 20%;
+}
+
+.ss-clay-tilt [data-clay-depth] {
+  will-change: transform;
+}
+
+.ss-clay-tilt__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--clay-mx) var(--clay-my),
+    rgba(255, 251, 244, 0.36) 0%,
+    rgba(255, 246, 234, 0.08) 46%,
+    transparent 76%
+  );
+  transition: opacity var(--dur-fast) var(--ease-out);
+  z-index: 4;
+}
+
+.ss-clay-tilt[data-clay-lit="true"] > .ss-clay-tilt__sheen {
+  opacity: 1;
+}
+
+.ss-clay-tilt[data-clay-pressed="true"] {
+  box-shadow: var(--clay-shadow-press);
+}
+
+/* Prevent CSS :hover transform from fighting GSAP quickTo tilt on fine-pointer desktop */
+@media (hover: hover) and (pointer: fine) {
+  .ss-clay-tilt.ss-offer-card:hover,
+  .ss-clay-tilt.ss-member-card:hover,
+  .ss-clay-tilt.ss-track__step:hover {
+    transform: none;
+  }
+
+  .ss-clay-tilt.ss-track__step:hover {
+    border-color: var(--clay-border-strong);
+    box-shadow: var(--clay-shadow-2);
+  }
+}
+
+/* 3. MagneticClayButton / MagneticLink Inner Depth Wrapper */
+.ss-btn__inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* 4. StudioClayCursor — Desktop Fine-Pointer Warm Clay Light-Ring Follower */
+.ss-clay-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  border-radius: var(--clay-radius-pill);
+  border: 1.5px solid rgba(200, 71, 40, 0.42);
+  background: rgba(255, 252, 247, 0.36);
+  box-shadow:
+    0 4px 12px -4px rgba(42, 34, 52, 0.16),
+    inset 1px 1.5px 3px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transition:
+    opacity 160ms var(--ease-out),
+    width 200ms var(--ease-spring),
+    height 200ms var(--ease-spring),
+    margin 200ms var(--ease-spring),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.ss-clay-cursor.is-visible {
+  opacity: 1;
+}
+
+.ss-clay-cursor--magnetic {
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  margin-top: -20px;
+  border-color: rgba(200, 71, 40, 0.55);
+  background: rgba(200, 71, 40, 0.1);
+}
+
+.ss-clay-cursor--inspect {
+  width: 86px;
+  height: 28px;
+  margin-left: 14px;
+  margin-top: 14px;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: var(--clay-primary);
+  color: var(--clay-ink-inverse);
+  box-shadow: var(--clay-shadow-cta);
+}
+
+.ss-clay-cursor--character {
+  width: 68px;
+  height: 26px;
+  margin-left: 14px;
+  margin-top: 14px;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: var(--clay-secondary);
+  color: var(--clay-ink-inverse);
+  box-shadow: var(--clay-shadow-2);
+}
+
+.ss-clay-cursor__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .ss-clay-cursor,
+  .ss-clay-stage-3d__light,
+  .ss-clay-tilt__sheen {
+    display: none !important;
+  }
+
+  .ss-clay-stage-3d__card [data-clay-float] {
+    transform: none;
+  }
+}

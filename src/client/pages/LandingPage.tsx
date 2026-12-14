@@ -12,6 +12,11 @@ import type { OfferSummary } from "../../shared/types";
 import { api } from "../api/client";
 import { HERO_CAMPUS_ASSET, STEP_ASSETS } from "../assets/registry";
 import { OfferCard } from "../components/marketplace/OfferCard";
+import {
+  ClayStage3D,
+  ClayTiltCard,
+  MagneticLink,
+} from "../components/motion";
 import { Badge, LoadingState } from "../components/ui";
 import { getStudentRollNumber } from "../lib/config";
 import {
@@ -118,10 +123,10 @@ export function LandingPage() {
             <Link to="/app/marketplace" className="ss-nav-item ss-landing-nav-link">
               Explore
             </Link>
-            <Link to="/select-member" className="ss-btn ss-btn--primary ss-btn--sm">
+            <MagneticLink to="/select-member" className="ss-btn ss-btn--primary ss-btn--sm">
               <span>Enter SkillSwap</span>
               <ArrowRight size={14} aria-hidden="true" />
-            </Link>
+            </MagneticLink>
           </nav>
         </div>
       </header>
@@ -168,10 +173,10 @@ export function LandingPage() {
                 </p>
 
                 <div className="ss-hero__cta-row" data-hero-fade>
-                  <Link to="/app/marketplace" className="ss-btn ss-btn--primary ss-btn--lg">
+                  <MagneticLink to="/app/marketplace" className="ss-btn ss-btn--primary ss-btn--lg">
                     <span>Explore Skills</span>
                     <ArrowRight size={17} aria-hidden="true" />
-                  </Link>
+                  </MagneticLink>
                   <Link to="/select-member" className="ss-btn ss-btn--secondary ss-btn--lg">
                     <Users size={16} aria-hidden="true" />
                     <span>Choose Character</span>
@@ -199,26 +204,32 @@ export function LandingPage() {
               </div>
 
               {/* Sculpted Clay Campus Skill-World Diorama Showcase */}
-              <div className="ss-hero-diorama" aria-label="SkillSwap miniature campus studios">
-                <div className="ss-hero-diorama__stage" data-ticket-front>
-                  <img
-                    src={HERO_CAMPUS_ASSET.src}
-                    alt={HERO_CAMPUS_ASSET.alt}
-                    width={HERO_CAMPUS_ASSET.width}
-                    height={HERO_CAMPUS_ASSET.height}
-                    fetchPriority="high"
-                    className="ss-hero-diorama__img"
-                  />
-                  <div className="ss-hero-diorama__coin" data-ticket-stamp>
-                    <Coins size={15} aria-hidden="true" />
-                    <span>1:1 TIME CREDIT</span>
-                  </div>
-                  <div className="ss-hero-diorama__roll">
-                    <span className="ss-hero-diorama__roll-lbl">ROLL</span>
-                    <strong className="mono">{roll.displayLabel}</strong>
-                  </div>
+              <ClayStage3D
+                className="ss-hero-diorama"
+                stageClassName="ss-hero-diorama__stage"
+                ariaLabel="SkillSwap miniature campus studios"
+              >
+                <img
+                  src={HERO_CAMPUS_ASSET.src}
+                  alt={HERO_CAMPUS_ASSET.alt}
+                  width={HERO_CAMPUS_ASSET.width}
+                  height={HERO_CAMPUS_ASSET.height}
+                  fetchPriority="high"
+                  className="ss-hero-diorama__img"
+                />
+                <div
+                  className="ss-hero-diorama__coin"
+                  data-ticket-stamp
+                  data-clay-float="1.25"
+                >
+                  <Coins size={15} aria-hidden="true" />
+                  <span>1:1 TIME CREDIT</span>
                 </div>
-              </div>
+                <div className="ss-hero-diorama__roll" data-clay-float="0.9">
+                  <span className="ss-hero-diorama__roll-lbl">ROLL</span>
+                  <strong className="mono">{roll.displayLabel}</strong>
+                </div>
+              </ClayStage3D>
             </div>
           </div>
         </section>
@@ -233,7 +244,7 @@ export function LandingPage() {
 
             <div className="ss-track">
               {EXCHANGE_STEPS.map(({ num, title, rule, asset }) => (
-                <div key={num} className="ss-track__step">
+                <ClayTiltCard key={num} as="div" className="ss-track__step">
                   <div className="ss-track__head">
                     <span className="ss-track__num">{num}</span>
                   </div>
@@ -244,12 +255,13 @@ export function LandingPage() {
                       width={asset.width}
                       height={asset.height}
                       loading="lazy"
+                      data-clay-depth
                       className="ss-track__art"
                     />
                   </div>
                   <h3 className="ss-track__title">{title}</h3>
                   <div className="ss-track__rule">{rule}</div>
-                </div>
+                </ClayTiltCard>
               ))}
             </div>
           </div>
@@ -308,10 +320,10 @@ export function LandingPage() {
           <div className="ss-container ss-final-cta__inner">
             <h2 className="ss-section__title">Start with 10 Credits.</h2>
             <div className="ss-final-cta__actions">
-              <Link to="/app/marketplace" className="ss-btn ss-btn--primary ss-btn--lg">
+              <MagneticLink to="/app/marketplace" className="ss-btn ss-btn--primary ss-btn--lg">
                 <Coins size={16} aria-hidden="true" />
                 <span>Enter Marketplace</span>
-              </Link>
+              </MagneticLink>
               <Link to="/select-member" className="ss-btn ss-btn--secondary ss-btn--lg">
                 <span>Choose Character</span>
               </Link>

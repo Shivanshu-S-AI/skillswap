@@ -11,6 +11,13 @@ export function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+export function isFinePointer(): boolean {
+  if (typeof window === "undefined" || !window.matchMedia) {
+    return false;
+  }
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
 /**
  * Scoped GSAP lifecycle hook that automatically cleans up all timelines
  * and ScrollTriggers on unmount and skips motion when prefers-reduced-motion is active.
