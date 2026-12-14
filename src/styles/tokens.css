@@ -1,0 +1,212 @@
+/* ==========================================================================
+   SkillSwap Design Tokens — Sculpted Campus Studio (Claymorphism)
+   Centralized, replaceable theme foundation: ceramic palette, lighting,
+   raised/recessed elevation, category miniature palettes, type, and motion.
+   ========================================================================== */
+
+:root {
+  /* ---- Core Ceramic & Matte Clay Surfaces ---- */
+  --clay-canvas: #f6f2ec;
+  --clay-surface: #fffdf9;
+  --clay-surface-alt: #efe8dd;
+  --clay-surface-hover: #fbf7f0;
+  --clay-well: #e6ddd0;
+  --clay-overlay: rgba(30, 27, 36, 0.42);
+
+  /* ---- Ink & Contrast Hierarchy (WCAG AA+ on #FFFDF9 and #F6F2EC) ---- */
+  --clay-ink: #1e1b24;
+  --clay-ink-secondary: #4c4556;
+  --clay-ink-muted: #665e72;
+  --clay-ink-inverse: #fffdf9;
+
+  /* ---- Primary & Secondary Sculpted Clay Accents ---- */
+  --clay-primary: #c84728;         /* 5.0:1 with white text */
+  --clay-primary-bright: #df5837;  /* hover & highlight */
+  --clay-primary-deep: #9e331a;    /* bottom bevel / active */
+  --clay-primary-soft: #fce6df;
+
+  --clay-secondary: #3d4db7;       /* 6.7:1 with white text */
+  --clay-secondary-deep: #2c388f;
+  --clay-secondary-soft: #e5eafa;
+
+  /* ---- Semantic Glazed Clay Tokens ---- */
+  --clay-success: #1b6650;
+  --clay-success-soft: #dff3ec;
+  --clay-success-border: rgba(27, 102, 80, 0.24);
+
+  --clay-warning: #8e590b;
+  --clay-warning-soft: #fbf0d9;
+  --clay-warning-border: rgba(142, 89, 11, 0.26);
+
+  --clay-danger: #b42e25;
+  --clay-danger-soft: #fce4e1;
+  --clay-danger-border: rgba(180, 46, 37, 0.26);
+
+  --clay-info: #51387d;
+  --clay-info-soft: #ece6f8;
+  --clay-info-border: rgba(81, 56, 125, 0.24);
+
+  /* ---- Category Miniature Palettes (Mapped 1:1 to OFFER_CATEGORIES) ---- */
+  --cat-systems: #3d4db7;
+  --cat-systems-bg: #e3e9fa;
+  --cat-design: #c84728;
+  --cat-design-bg: #fce6df;
+  --cat-data: #1b6d75;
+  --cat-data-bg: #dff2f3;
+  --cat-languages: #7a3c78;
+  --cat-languages-bg: #f3e3f3;
+  --cat-music: #4a439b;
+  --cat-music-bg: #e7e5fa;
+  --cat-craft: #476838;
+  --cat-craft-bg: #e6f0df;
+
+  /* ---- Rim Borders & Focus ---- */
+  --clay-border: rgba(30, 27, 36, 0.09);
+  --clay-border-strong: rgba(30, 27, 36, 0.16);
+  --clay-border-subtle: rgba(30, 27, 36, 0.06);
+  --clay-focus: #3d4db7;
+
+  /* ---- Consistent Top-Left Directional Lighting & Clay Elevation ---- */
+  --clay-shadow-1:
+    0 10px 24px -10px rgba(42, 34, 52, 0.14),
+    0 3px 8px -2px rgba(42, 34, 52, 0.06),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.88),
+    inset -3px -4px 8px rgba(42, 34, 52, 0.06);
+
+  --clay-shadow-2:
+    0 18px 34px -12px rgba(42, 34, 52, 0.19),
+    0 6px 14px -4px rgba(42, 34, 52, 0.08),
+    inset 2px 4px 8px rgba(255, 255, 255, 0.94),
+    inset -4px -5px 10px rgba(42, 34, 52, 0.08);
+
+  --clay-shadow-sheet:
+    0 28px 56px -18px rgba(30, 27, 36, 0.28),
+    0 8px 18px -6px rgba(30, 27, 36, 0.10),
+    inset 2px 3px 8px rgba(255, 255, 255, 0.9);
+
+  --clay-shadow-cta:
+    0 8px 18px -6px rgba(158, 51, 26, 0.42),
+    0 2px 6px -1px rgba(158, 51, 26, 0.22),
+    inset 2px 3px 5px rgba(255, 232, 224, 0.42),
+    inset -2px -4px 7px rgba(112, 28, 10, 0.34);
+
+  --clay-shadow-cobalt:
+    0 8px 18px -6px rgba(44, 56, 143, 0.42),
+    0 2px 6px -1px rgba(44, 56, 143, 0.20),
+    inset 2px 3px 5px rgba(226, 232, 255, 0.42),
+    inset -2px -4px 7px rgba(29, 37, 102, 0.34);
+
+  --clay-shadow-ink:
+    0 8px 18px -6px rgba(30, 27, 36, 0.36),
+    inset 2px 3px 5px rgba(255, 255, 255, 0.14),
+    inset -2px -4px 7px rgba(0, 0, 0, 0.35);
+
+  --clay-shadow-pill:
+    0 4px 10px -4px rgba(42, 34, 52, 0.14),
+    inset 1.5px 2px 4px rgba(255, 255, 255, 0.85),
+    inset -1.5px -2px 4px rgba(42, 34, 52, 0.06);
+
+  --clay-inset:
+    inset 3px 4px 8px rgba(42, 34, 52, 0.10),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.82);
+
+  /* ---- Typography ---- */
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: clamp(1.85rem, 3.2vw, 2.5rem);
+  --text-hero: clamp(2.65rem, 5.8vw, 4.65rem);
+
+  --leading-tight: 1.06;
+  --leading-snug: 1.24;
+  --leading-base: 1.55;
+
+  /* ---- Spacing Scale ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* ---- Layout Geometry ---- */
+  --container-max: 1240px;
+  --nav-height: 70px;
+
+  /* ---- Clay Geometry Radii ---- */
+  --clay-radius-sm: 12px;
+  --clay-radius-md: 18px;
+  --clay-radius-lg: 26px;
+  --clay-radius-pill: 999px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+
+  /* ---- Z-index Layers ---- */
+  --z-nav: 30;
+  --z-mobile-nav: 35;
+  --z-drawer: 50;
+  --z-dialog: 60;
+  --z-toast: 70;
+
+  /* ---- Compatibility Aliases for Existing Feature Stylesheets (Phase D migrates) ---- */
+  --color-paper: var(--clay-canvas);
+  --color-paper-raised: var(--clay-surface);
+  --color-paper-ledger: var(--clay-surface-alt);
+  --color-paper-stub: var(--clay-well);
+  --color-paper-hover: var(--clay-surface-hover);
+  --color-overlay: var(--clay-overlay);
+
+  --color-ink: var(--clay-ink);
+  --color-ink-secondary: var(--clay-ink-secondary);
+  --color-ink-muted: var(--clay-ink-muted);
+  --color-ink-inverse: var(--clay-ink-inverse);
+
+  --color-burgundy: var(--clay-info);
+  --color-burgundy-strong: var(--clay-secondary-deep);
+  --color-burgundy-tint: var(--clay-info-soft);
+  --color-burgundy-rule: var(--clay-info-border);
+
+  --color-vermilion: var(--clay-primary);
+  --color-vermilion-strong: var(--clay-primary-deep);
+  --color-vermilion-tint: var(--clay-primary-soft);
+
+  --color-forest: var(--clay-success);
+  --color-forest-tint: var(--clay-success-soft);
+  --color-ochre: var(--clay-warning);
+  --color-ochre-tint: var(--clay-warning-soft);
+  --color-slate: #334155;
+  --color-slate-tint: rgba(51, 65, 85, 0.09);
+
+  --rule-ink: var(--clay-border-strong);
+  --rule-mid: var(--clay-border-strong);
+  --rule-hairline: var(--clay-border);
+  --rule-subtle: var(--clay-border-subtle);
+
+  --radius-none: 0px;
+  --radius-xs: var(--clay-radius-sm);
+  --radius-sm: var(--clay-radius-md);
+  --radius-md: var(--clay-radius-lg);
+  --radius-pill: var(--clay-radius-pill);
+
+  --shadow-paper: var(--clay-shadow-1);
+  --shadow-lift: var(--clay-shadow-2);
+  --shadow-sheet: var(--clay-shadow-sheet);
+}
